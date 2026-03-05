@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+<title>Calculadora REBA</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#f4f6f7;
+text-align:center;
+}
+
+h1{
+background:#2c3e50;
+color:white;
+padding:15px;
+}
+
+.container{
+background:white;
+width:600px;
+margin:auto;
+padding:25px;
+margin-top:20px;
+border-radius:10px;
+box-shadow:0px 0px 10px gray;
+}
+
+select{
+width:100%;
+padding:8px;
+margin:5px;
+}
+
+button{
+margin-top:15px;
+padding:12px;
+width:200px;
+font-size:18px;
+background:#3498db;
+border:none;
+color:white;
+border-radius:6px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2980b9;
+}
+
+.resultado{
+margin-top:20px;
+font-size:26px;
+font-weight:bold;
+}
+
+.bajo{color:green}
+.medio{color:orange}
+.alto{color:red}
+.muyalto{color:darkred}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Evaluación Ergonómica REBA</h1>
+
+<div class="container">
+
+<h3>Grupo A</h3>
+
+<label>Cuello</label>
+<select id="cuello">
+<option value="1">0° - 20°</option>
+<option value="2">>20°</option>
+</select>
+
+<label>Tronco</label>
+<select id="tronco">
+<option value="1">0°</option>
+<option value="2">0° - 20°</option>
+<option value="3">20° - 60°</option>
+<option value="4">>60°</option>
+</select>
+
+<label>Piernas</label>
+<select id="piernas">
+<option value="1">Estables</option>
+<option value="2">Inestables</option>
+</select>
+
+<h3>Grupo B</h3>
+
+<label>Brazo superior</label>
+<select id="brazo">
+<option value="1">0° - 20°</option>
+<option value="2">20° - 45°</option>
+<option value="3">45° - 90°</option>
+<option value="4">>90°</option>
+</select>
+
+<label>Antebrazo</label>
+<select id="antebrazo">
+<option value="1">60° - 100°</option>
+<option value="2"><60° o >100°</option>
+</select>
+
+<label>Muñeca</label>
+<select id="muneca">
+<option value="1">Neutral</option>
+<option value="2">Flexión / extensión</option>
+</select>
+
+<h3>Carga</h3>
+
+<select id="carga">
+<option value="0"><10 kg</option>
+<option value="1">10 - 20 kg</option>
+<option value="2">>20 kg</option>
+</select>
+
+<h3>Actividad</h3>
+
+<select id="actividad">
+<option value="0">Normal</option>
+<option value="1">Repetitiva</option>
+<option value="2">Postura mantenida</option>
+</select>
+
+<button onclick="calcular()">Calcular REBA</button>
+
+<div class="resultado" id="resultado"></div>
+
+</div>
+
+<script>
+
+function calcular(){
+
+let cuello=parseInt(document.getElementById("cuello").value)
+let tronco=parseInt(document.getElementById("tronco").value)
+let piernas=parseInt(document.getElementById("piernas").value)
+
+let brazo=parseInt(document.getElementById("brazo").value)
+let antebrazo=parseInt(document.getElementById("antebrazo").value)
+let muneca=parseInt(document.getElementById("muneca").value)
+
+let carga=parseInt(document.getElementById("carga").value)
+let actividad=parseInt(document.getElementById("actividad").value)
+
+let scoreA = cuello + tronco + piernas
+let scoreB = brazo + antebrazo + muneca
+
+let scoreC = scoreA + scoreB + carga + actividad
+
+let riesgo=""
+let clase=""
+
+if(scoreC<=3){
+riesgo="Riesgo Bajo"
+clase="bajo"
+}
+
+else if(scoreC<=7){
+riesgo="Riesgo Medio"
+clase="medio"
+}
+
+else if(scoreC<=10){
+riesgo="Riesgo Alto"
+clase="alto"
+}
+
+else{
+riesgo="Riesgo Muy Alto"
+clase="muyalto"
+}
+
+document.getElementById("resultado").innerHTML =
+"Puntaje REBA: "+scoreC+"<br>"+riesgo
+
+document.getElementById("resultado").className="resultado "+clase
+
+}
+
+</script>
+
+</body>
+</html>
